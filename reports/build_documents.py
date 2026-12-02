@@ -602,11 +602,12 @@ def precision_sensitivity(a: dict) -> str:
             margins.append(q - v)
             cells.append(f"{pct(v)} / {pct(q)}")
         lines.append(f"| {'nominal plant' if prm == 'nominal' else f'{prm} = {val}'} | " + " | ".join(cells) + " |")
-    n_pid = sum(m >= 0 for m in margins if m == m)
     return (f"The same variants were repeated for the precision-reward model PPO* in {', '.join(scen)} "
             f"(the PID column repeats the PID results above):\n\n" + "\n".join(lines) +
-            f"\n\nThe PID was at least as successful as PPO* in {n_pid} of {len(margins)} cells; the PID − PPO* margin ranged from "
-            f"{100 * min(margins):+.0f} to {100 * max(margins):+.0f} percentage points. So the headline PPO* ≈ PID comparison also depends on the assumed coefficients.\n\n")
+            f"\n\nOf {len(margins)} cells, PPO* was more successful in {sum(m < 0 for m in margins)}, the PID in {sum(m > 0 for m in margins)}, "
+            f"and they tied in {sum(m == 0 for m in margins)} (PID − PPO* margin {100 * min(margins):+.0f} to {100 * max(margins):+.0f} percentage points). "
+            f"Where the varied coefficient makes the ship harder to control, the precision-reward PPO lost less success than the PID. "
+            f"The PPO* ≈ PID headline therefore holds for the nominal coefficients only; with less bow-thruster authority it would favour PPO*.\n\n")
 
 
 LIMITATIONS = """## 11. Limitations

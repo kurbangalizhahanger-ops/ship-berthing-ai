@@ -246,6 +246,22 @@ Four assumed coefficients were changed one at a time in the simulated plant, whi
 * The PID − PPO margin ranged from +0 to +100 percentage points.
 * The largest single change was `bow_thruster_half_speed` = 1, which moved PID's success in S8 by -80 percentage points.
 
+The same variants were repeated for the precision-reward model PPO* in S8, D1, R3 (the PID column repeats the PID results above):
+
+| Plant variant | S8 PPO* / PID | D1 PPO* / PID | R3 PPO* / PID |
+|---|---|---|---|
+| nominal plant | 100 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+| crossflow_drag_coefficient = 0.6 | 100 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+| crossflow_drag_coefficient = 1 | 100 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+| bow_thruster_half_speed = 1 | 58 % / 4 % | 100 % / 100 % | 96 % / 92 % |
+| bow_thruster_half_speed = 2 | 100 % / 100 % | 100 % / 100 % | 100 % / 100 % |
+| wake_fraction = 0.15 | 100 % / 86 % | 100 % / 100 % | 100 % / 100 % |
+| wake_fraction = 0.35 | 98 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+| rudder_hull_interaction = 0.2 | 100 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+| rudder_hull_interaction = 0.4 | 100 % / 84 % | 100 % / 100 % | 100 % / 100 % |
+
+Of 27 cells, PPO* was more successful in 9, the PID in 0, and they tied in 18 (PID − PPO* margin -54 to +0 percentage points). Where the varied coefficient makes the ship harder to control, the precision-reward PPO lost less success than the PID. The PPO* ≈ PID headline therefore holds for the nominal coefficients only; with less bow-thruster authority it would favour PPO*.
+
 In R3, which is itself a plant-mismatch scenario, the varied parameter is applied on top of R3's own changes; for C_d it replaces R3's value of 1.2. The direction of the comparison was stable across these variants, but its *size* depends on the assumed coefficients, and individual scenario results are conditional on them. With 50 episodes per cell, differences below about 20 percentage points are within noise.
 
 ### 9.8 Confirmatory re-test on fresh seeds
