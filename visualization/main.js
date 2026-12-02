@@ -46,7 +46,7 @@ controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.minDistance = 40;
 controls.maxDistance = 1600;
-if (new URLSearchParams(location.search).has("debug")) window.__viewer = { camera, controls, scene };
+if (new URLSearchParams(location.search).has("debug")) window.__viewer = { camera, controls, scene, renderer, labelRenderer, seek: (t) => { simTime = t; updateFrame(0); }, setView: (v) => { view = v; } };
 scene.add(new THREE.HemisphereLight(0xdbe8f5, 0x3a4a52, 1.4));
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
 sun.position.copy(SUN_DIR).multiplyScalar(800);
