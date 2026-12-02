@@ -1,0 +1,225 @@
+{
+  "seeds": [
+    800000,
+    800009
+  ],
+  "rows": [
+    {
+      "variant": "baseline",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "shaping_distance x0.5",
+      "PID (tuned)": 13.775463326421885,
+      "PID (aggressive)": -38.582160687016575,
+      "stop-and-wait": -17.435965533360523,
+      "do-nothing": -20.282402275769563,
+      "ordering_ok": true
+    },
+    {
+      "variant": "shaping_distance x2.0",
+      "PID (tuned)": 35.88832549792003,
+      "PID (aggressive)": -20.645316800689812,
+      "stop-and-wait": -13.120198049626747,
+      "do-nothing": -11.742919082196721,
+      "ordering_ok": true
+    },
+    {
+      "variant": "shaping_heading x0.5",
+      "PID (tuned)": 21.18735800328879,
+      "PID (aggressive)": -32.49085999595066,
+      "stop-and-wait": -15.996334876486822,
+      "do-nothing": -17.433978337703234,
+      "ordering_ok": true
+    },
+    {
+      "variant": "shaping_heading x2.0",
+      "PID (tuned)": 21.064536144186228,
+      "PID (aggressive)": -32.827918182821634,
+      "stop-and-wait": -15.99945936337419,
+      "do-nothing": -17.43976695832934,
+      "ordering_ok": true
+    },
+    {
+      "variant": "time_penalty x0.5",
+      "PID (tuned)": 23.884417383587937,
+      "PID (aggressive)": -30.91521272490765,
+      "stop-and-wait": -13.02837637211594,
+      "do-nothing": -15.219907877911947,
+      "ordering_ok": true
+    },
+    {
+      "variant": "time_penalty x2.0",
+      "PID (tuned)": 15.670417383587937,
+      "PID (aggressive)": -35.979212724907654,
+      "stop-and-wait": -21.935376372115904,
+      "do-nothing": -21.867907877911954,
+      "ordering_ok": true
+    },
+    {
+      "variant": "overspeed x0.5",
+      "PID (tuned)": 21.727701016188277,
+      "PID (aggressive)": -24.13362598240638,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -15.725922655049411,
+      "ordering_ok": true
+    },
+    {
+      "variant": "overspeed x2.0",
+      "PID (tuned)": 19.983850118387256,
+      "PID (aggressive)": -49.5423862099102,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -20.855878323637,
+      "ordering_ok": true
+    },
+    {
+      "variant": "lateral_overspeed x0.5",
+      "PID (tuned)": 21.196980015918637,
+      "PID (aggressive)": -30.353104222710044,
+      "stop-and-wait": -15.587905484777924,
+      "do-nothing": -16.799409135326506,
+      "ordering_ok": true
+    },
+    {
+      "variant": "lateral_overspeed x2.0",
+      "PID (tuned)": 21.04529211892653,
+      "PID (aggressive)": -37.10342972930286,
+      "stop-and-wait": -16.81631814679198,
+      "do-nothing": -18.708905363082796,
+      "ordering_ok": true
+    },
+    {
+      "variant": "effort x0.5",
+      "PID (tuned)": 21.666589558656504,
+      "PID (aggressive)": -31.93546015323015,
+      "stop-and-wait": -15.83877637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "effort x2.0",
+      "PID (tuned)": 20.106073033450805,
+      "PID (aggressive)": -33.93871786826266,
+      "stop-and-wait": -16.31457637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "smoothness x0.5",
+      "PID (tuned)": 21.210456092178386,
+      "PID (aggressive)": -32.502713894599694,
+      "stop-and-wait": -15.929192415689897,
+      "do-nothing": -17.435873046755013,
+      "ordering_ok": true
+    },
+    {
+      "variant": "smoothness x2.0",
+      "PID (tuned)": 21.01833996640703,
+      "PID (aggressive)": -32.80421038552358,
+      "stop-and-wait": -16.13374428496804,
+      "do-nothing": -17.435977540225792,
+      "ordering_ok": true
+    },
+    {
+      "variant": "success_bonus x0.5",
+      "PID (tuned)": 16.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "success_bonus x2.0",
+      "PID (tuned)": 31.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "success_quality x0.5",
+      "PID (tuned)": 18.9491649806691,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "success_quality x2.0",
+      "PID (tuned)": 25.540922189425615,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -17.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "collision_penalty x0.5",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -27.603212724907657,
+      "stop-and-wait": -13.497376372115943,
+      "do-nothing": -15.435907877911939,
+      "ordering_ok": true
+    },
+    {
+      "variant": "collision_penalty x2.0",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -42.60321272490766,
+      "stop-and-wait": -20.99737637211594,
+      "do-nothing": -21.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "collision_speed_penalty x0.5",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -28.610957775986243,
+      "stop-and-wait": -15.166395364206556,
+      "do-nothing": -15.435907877911939,
+      "ordering_ok": true
+    },
+    {
+      "variant": "collision_speed_penalty x2.0",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -40.58772262275047,
+      "stop-and-wait": -17.659338387934707,
+      "do-nothing": -21.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "out_of_bounds_penalty x0.5",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -14.935907877911935,
+      "ordering_ok": true
+    },
+    {
+      "variant": "out_of_bounds_penalty x2.0",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -15.99737637211594,
+      "do-nothing": -22.435907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "timeout_penalty x0.5",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -13.497376372115943,
+      "do-nothing": -16.935907877911937,
+      "ordering_ok": true
+    },
+    {
+      "variant": "timeout_penalty x2.0",
+      "PID (tuned)": 21.146417383587938,
+      "PID (aggressive)": -32.60321272490766,
+      "stop-and-wait": -20.99737637211594,
+      "do-nothing": -18.435907877911937,
+      "ordering_ok": true
+    }
+  ],
+  "ordering_ok": "27/27"
+}

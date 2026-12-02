@@ -1,0 +1,78 @@
+{
+  "description": "each run: checkpoint selected on seeds 910000-910099, then evaluated on the in-distribution TEST scenarios",
+  "episodes": 550,
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "test_seeds": [
+    20000,
+    20049
+  ],
+  "selection_seeds": [
+    910000,
+    910099
+  ],
+  "runs": [
+    {
+      "groups": {},
+      "run": "ppo_berthing",
+      "seed": 0,
+      "reward_variant": "default",
+      "selected": "ppo_4500000_steps.zip",
+      "timesteps": 4500000,
+      "selection_success": 0.85,
+      "n_candidates": 12,
+      "test_episodes": 550,
+      "test_success_rate": 0.8818181818181818,
+      "test_collision_rate": 0.11818181818181818,
+      "test_median_impact_speed": 0.10458671139677296,
+      "test_mean_position_error_success": 4.4390548305385,
+      "test_mean_time_success": 488.26958762886596
+    },
+    {
+      "groups": {},
+      "run": "ppo_seed1",
+      "seed": 1,
+      "reward_variant": "default",
+      "selected": "final_model.zip",
+      "timesteps": 5000000,
+      "selection_success": 0.94,
+      "n_candidates": 12,
+      "test_episodes": 550,
+      "test_success_rate": 0.8527272727272728,
+      "test_collision_rate": 0.14727272727272728,
+      "test_median_impact_speed": 0.08980118727319777,
+      "test_mean_position_error_success": 4.3037460149759745,
+      "test_mean_time_success": 579.1556503198294
+    },
+    {
+      "groups": {},
+      "run": "ppo_seed2",
+      "seed": 2,
+      "reward_variant": "default",
+      "selected": "final_model.zip",
+      "timesteps": 5000000,
+      "selection_success": 0.89,
+      "n_candidates": 12,
+      "test_episodes": 550,
+      "test_success_rate": 0.9836363636363636,
+      "test_collision_rate": 0.016363636363636365,
+      "test_median_impact_speed": 0.09989854535202242,
+      "test_mean_position_error_success": 3.5908330932382913,
+      "test_mean_time_success": 491.996303142329
+    }
+  ],
+  "success_min": 0.8527272727272728,
+  "success_max": 0.9836363636363636,
+  "success_mean": 0.9060606060606061
+}

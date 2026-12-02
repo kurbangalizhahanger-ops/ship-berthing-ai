@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berthing Study</title>
+  <meta name="description" content="Can reinforcement learning berth a ship better than a classical controller? A 3-DOF ship simulator, a tuned PID baseline and a PPO agent compared on paired test episodes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 2 6 2 9 0s6-2 9 0" /><path d="M6 12V6l6-3 6 3v6" /><path d="M12 3v9" /></svg>
+      Berthing Study
+    </a>
+    <div class="links">
+      <a href="#results">Results</a>
+      <a href="#findings">Findings</a>
+      <a href="#method">Method</a>
+      <a href="reports/engineering_report.md">Report</a>
+      <a class="btn small" href="visualization/">Open replay</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <p class="eyebrow">Engineering research project · educational prototype</p>
+      <h1>Can reinforcement learning berth a ship better than a classical controller?</h1>
+      <p class="lede">
+        A physics-based simulator of a 100 m ship, a carefully tuned PID autopilot and a PPO agent, compared on
+        <b data-k="n_episodes">…</b> paired test episodes across <b data-k="n_scenarios">…</b> wind, current and robustness scenarios.
+      </p>
+      <div class="cta">
+        <a class="btn" href="visualization/">Open the 3D replay</a>
+        <a class="btn ghost" href="reports/engineering_report.md">Read the report</a>
+      </div>
+      <p class="fineprint">Built with help from AI tools for code and explanations.</p>
+    </div>
+    <figure class="hero-visual">
+      <canvas id="hero-canvas" aria-label="Animated plan view of both ships approaching the berth"></canvas>
+      <figcaption>
+        <span><i class="dot ppo"></i>PPO</span><span><i class="dot pid"></i>PID</span>
+        <span class="muted" id="hero-caption">Recorded test episode, plan view</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <section class="section" id="results">
+    <div class="section-head">
+      <h2>Results</h2>
+      <p>The final test used seeds that were never seen in training, validation or tuning. Values are loaded from the result files in this repository.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <h3>Berthing success</h3>
+        <p class="tile-sub">Scenarios inside the training range</p>
+        <div class="bars" data-bars="success_in"></div>
+      </article>
+      <article class="tile">
+        <h3>Contact speed</h3>
+        <p class="tile-sub">Median speed at first contact, lower is gentler</p>
+        <div class="bars" data-bars="impact_median"></div>
+      </article>
+      <article class="tile">
+        <h3>Position accuracy</h3>
+        <p class="tile-sub">Mean distance from the target, successful berthings</p>
+        <div class="bars" data-bars="pos_err"></div>
+      </article>
+      <article class="tile">
+        <h3>Beyond training</h3>
+        <p class="tile-sub">Success in unseen conditions and robustness tests</p>
+        <div class="bars" data-bars="ood"></div>
+      </article>
+    </div>
+    <p class="key">PPO* = PPO retrained with a reward that pays for precise, slow contact (the reward ablation in the report).</p>
+    <p class="answer" id="answer"></p>
+  </section>
+
+  <section class="section" id="findings">
+    <div class="section-head">
+      <h2>What we learned</h2>
+      <p>Three findings, each backed by data in the report.</p>
+    </div>
+    <div class="findings">
+      <article class="finding">
+        <img src="reports/figures/fig13_braking.png" alt="Speed along the quay versus distance to go for PPO and PID" loading="lazy">
+        <div>
+          <span class="tag">Behaviour</span>
+          <h3>The classical controller stops first, then berths</h3>
+          <p>The PID stops abreast of the berth and closes the last metres at a few centimetres per second. PPO approaches faster and, in the hardest scenarios, overshoots the target. In combined wind and current, PPO succeeded in <b data-k="S8.PPO">…</b> of episodes and the PID in <b data-k="S8.PID">…</b>.</p>
+        </div>
+      </article>
+      <article class="finding">
+        <img src="reports/figures/fig08_success_rate.png" alt="Success rate by scenario" loading="lazy">
+        <div>
+          <span class="tag">Reward design</span>
+          <h3>The agent learned what the reward paid for</h3>
+          <p>Retrained with a reward that pays for precise, slow contact, PPO's in-distribution success rose to <b data-k="abl.success">…</b>, and its median contact speed fell from <b data-k="abl.base_impact">…</b> to <b data-k="abl.impact">…</b>. That is well inside the safety limit, but still <b data-k="abl.ratio">…</b> the PID's <b data-k="pid.impact">…</b>.</p>
+        </div>
+      </article>
+      <article class="finding">
+        <img src="reports/figures/fig12_impact_distribution.png" alt="Impact speed of every contact" loading="lazy">
+        <div>
+          <span class="tag">Robustness</span>
+          <h3>PPO beat the PID in one case: an unseen current direction</h3>
+          <p>Under a cross-current from a direction never seen in training, PPO succeeded in <b data-k="R2.PPO">…</b> of episodes and the PID in <b data-k="R2.PID">…</b>. In every other out-of-range test the PID did as well or better: with a 20 % heavier ship, for example, the PID kept <b data-k="R3.PID">…</b> success and PPO fell to <b data-k="R3.PPO">…</b>.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Every step is open source and reproducible from the repository.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num">01</span><h3>Ship physics</h3><p>A 3-degree-of-freedom manoeuvring model built from published hydrodynamics: added mass, Clarke damping, an MMG rudder and thrusters. Checked against IMO manoeuvring criteria (<span data-k="imo">…</span>).</p></li>
+      <li><span class="num">02</span><h3>Wind and current</h3><p>Apparent-wind forces with gusts, current through the relative velocity, and a simplified wave force. Directions follow chart conventions.</p></li>
+      <li><span class="num">03</span><h3>Two controllers</h3><p>A cascade PID with line-of-sight guidance and thrust allocation, grid-tuned. A PPO agent trained for <span data-k="steps">…</span> steps, with the model chosen on separate validation seeds.</p></li>
+      <li><span class="num">04</span><h3>Fair, paired test</h3><p>The same seeds, start states and gusts for both controllers. Cluster-bootstrap intervals and Holm-corrected paired tests. Robustness to noise, delay and model error.</p></li>
+    </ol>
+  </section>
+
+  <section class="section narrow" id="limits">
+    <div class="section-head">
+      <h2>What this is, and what it isn't</h2>
+    </div>
+    <ul class="limits">
+      <li>An educational research prototype with a <b>hypothetical</b> vessel. It is not a navigation system.</li>
+      <li>No shallow-water or quay effects, tugs or mooring lines. Sensing is perfect except in one robustness test.</li>
+      <li>The main PPO result comes from one training run. Repeating it with other seeds gave in-distribution success between <b data-k="seed.min">…</b> and <b data-k="seed.max">…</b>.</li>
+      <li>Many coefficients are assumptions. A sensitivity study shows which ones matter.</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <a class="logo" href="#top">Berthing Study</a>
+      <p>Port, Waterway and Coastal Engineering · independent project</p>
+    </div>
+    <div class="footer-links">
+      <a href="visualization/">3D replay</a>
+      <a href="reports/engineering_report.md">Report</a>
+      <a href="docs/model_derivation.md">Model derivation</a>
+      <a href="docs/interview_prep.md">Interview notes</a>
+      <a href="README.md">README</a>
+    </div>
+  </footer>
+
+  <script type="module" src="site/site.js"></script>
+</body>
+</html>

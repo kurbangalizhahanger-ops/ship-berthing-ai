@@ -1,0 +1,107 @@
+{
+  "rule": "highest success on 100 validation seeds, then lowest collision rate, then lowest impact speed",
+  "seeds": [
+    910000,
+    910099
+  ],
+  "selected": "ppo_4500000_steps.zip",
+  "selected_timesteps": 4500000,
+  "candidates": [
+    {
+      "model": "ppo_4500000_steps.zip",
+      "success_rate": 0.85,
+      "collision_rate": 0.14,
+      "mean_impact_speed": 0.10567998629278189,
+      "mean_return": 16.863990747334732,
+      "timesteps": 4500000
+    },
+    {
+      "model": "best_model.zip",
+      "success_rate": 0.81,
+      "collision_rate": 0.19,
+      "mean_impact_speed": 0.10584442202635817,
+      "mean_return": 16.10756446646529,
+      "timesteps": 4750000
+    },
+    {
+      "model": "ppo_5000000_steps.zip",
+      "success_rate": 0.76,
+      "collision_rate": 0.24,
+      "mean_impact_speed": 0.09633954190385104,
+      "mean_return": 14.907638270567766,
+      "timesteps": 5000000
+    },
+    {
+      "model": "final_model.zip",
+      "success_rate": 0.74,
+      "collision_rate": 0.26,
+      "mean_impact_speed": 0.09692591647837043,
+      "mean_return": 14.428142109998305,
+      "timesteps": 5000000
+    },
+    {
+      "model": "ppo_4000000_steps.zip",
+      "success_rate": 0.65,
+      "collision_rate": 0.31,
+      "mean_impact_speed": 0.11046150205781631,
+      "mean_return": 11.795753218694864,
+      "timesteps": 4000000
+    },
+    {
+      "model": "ppo_2500000_steps.zip",
+      "success_rate": 0.65,
+      "collision_rate": 0.32,
+      "mean_impact_speed": 0.07978571948447309,
+      "mean_return": 10.521839664142185,
+      "timesteps": 2500000
+    },
+    {
+      "model": "ppo_3000000_steps.zip",
+      "success_rate": 0.63,
+      "collision_rate": 0.31,
+      "mean_impact_speed": 0.09628086481150008,
+      "mean_return": 10.620562743975194,
+      "timesteps": 3000000
+    },
+    {
+      "model": "ppo_3500000_steps.zip",
+      "success_rate": 0.49,
+      "collision_rate": 0.45,
+      "mean_impact_speed": 0.09899414566917687,
+      "mean_return": 7.484163909218106,
+      "timesteps": 3500000
+    },
+    {
+      "model": "ppo_1500000_steps.zip",
+      "success_rate": 0.48,
+      "collision_rate": 0.49,
+      "mean_impact_speed": 0.13158963975577,
+      "mean_return": 7.102562815200594,
+      "timesteps": 1500000
+    },
+    {
+      "model": "ppo_1000000_steps.zip",
+      "success_rate": 0.24,
+      "collision_rate": 0.76,
+      "mean_impact_speed": 0.08524413457488006,
+      "mean_return": -0.4224591757608499,
+      "timesteps": 1000000
+    },
+    {
+      "model": "ppo_2000000_steps.zip",
+      "success_rate": 0.18,
+      "collision_rate": 0.81,
+      "mean_impact_speed": 0.14101312887006998,
+      "mean_return": -0.5603072386046581,
+      "timesteps": 2000000
+    },
+    {
+      "model": "ppo_500000_steps.zip",
+      "success_rate": 0.0,
+      "collision_rate": 0.93,
+      "mean_impact_speed": 0.1533481694262741,
+      "mean_return": -9.787470911450388,
+      "timesteps": 500000
+    }
+  ]
+}

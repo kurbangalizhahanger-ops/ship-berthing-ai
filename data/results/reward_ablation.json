@@ -1,0 +1,46 @@
+{
+  "description": "same evaluation as seed_variance.json for PPO trained with the PRECISION reward variant",
+  "baseline_run": {
+    "groups": {},
+    "run": "ppo_berthing",
+    "seed": 0,
+    "reward_variant": "default",
+    "selected": "ppo_4500000_steps.zip",
+    "timesteps": 4500000,
+    "selection_success": 0.85,
+    "n_candidates": 12,
+    "test_episodes": 550,
+    "test_success_rate": 0.8818181818181818,
+    "test_collision_rate": 0.11818181818181818,
+    "test_median_impact_speed": 0.10458671139677296,
+    "test_mean_position_error_success": 4.4390548305385,
+    "test_mean_time_success": 488.26958762886596
+  },
+  "ablation_runs": [
+    {
+      "groups": {
+        "unseen": {
+          "success_rate": 0.655,
+          "collision_rate": 0.345
+        },
+        "robustness": {
+          "success_rate": 0.565,
+          "collision_rate": 0.435
+        }
+      },
+      "run": "ppo_precision",
+      "seed": 0,
+      "reward_variant": "precision",
+      "selected": "final_model.zip",
+      "timesteps": 3000000,
+      "selection_success": 0.99,
+      "n_candidates": 8,
+      "test_episodes": 550,
+      "test_success_rate": 1.0,
+      "test_collision_rate": 0.0,
+      "test_median_impact_speed": 0.05027201913826768,
+      "test_mean_position_error_success": 2.20771376275726,
+      "test_mean_time_success": 467.8840909090909
+    }
+  ]
+}

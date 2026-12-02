@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Berthing Replay</title>
+  <meta name="description" content="Interactive 3D replay of recorded PPO and PID ship-berthing episodes from a 3-DOF simulator (hypothetical vessel HV-100).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="stage" id="viewport" aria-label="3D harbour view"></main>
+
+  <!-- ===================== top bar ===================== -->
+  <header class="topbar glass">
+    <a class="brand" href="../" title="Project home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 2 6 2 9 0s6-2 9 0" /><path d="M6 12V6l6-3 6 3v6" /><path d="M12 3v9" /></svg>
+      <span>Berthing&nbsp;Replay</span>
+    </a>
+    <div class="selects">
+      <label class="sel wide"><span>Scenario</span><select id="scenario-select"></select></label>
+      <label class="sel"><span>Episode</span><select id="seed-select"></select></label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Controller" data-target="controller-select">
+      <button role="radio" data-value="both" aria-checked="true">Both</button>
+      <button role="radio" data-value="PPO" aria-checked="false"><i class="dot ppo"></i>PPO</button>
+      <button role="radio" data-value="PID" aria-checked="false"><i class="dot pid"></i>PID</button>
+    </div>
+    <select id="controller-select" hidden>
+      <option value="both">both</option><option value="PPO">PPO</option><option value="PID">PID</option>
+    </select>
+    <div class="tracks" aria-label="Trajectory visibility">
+      <label class="chip"><input type="checkbox" id="show-ppo-track" checked><span>PPO track</span></label>
+      <label class="chip"><input type="checkbox" id="show-pid-track" checked><span>PID track</span></label>
+    </div>
+    <div class="status" id="status-chip" role="status">Loading</div>
+  </header>
+
+  <!-- ===================== left card ===================== -->
+  <aside class="card left glass" aria-label="Environment and plan view">
+    <div class="card-h">Filter scenarios</div>
+    <label class="sel block"><span>Wind</span><select id="wind-select"></select></label>
+    <label class="sel block"><span>Current</span><select id="current-select"></select></label>
+    <div class="card-h">Environment</div>
+    <div class="env">
+      <canvas id="env-dial" class="env-dial" aria-label="Wind and current direction"></canvas>
+      <div class="env-text" id="env-readout"></div>
+    </div>
+    <div class="card-h">Plan view</div>
+    <canvas id="planview" class="planview" aria-label="Plan view of the tracks"></canvas>
+    <div class="note" id="scenario-note"></div>
+  </aside>
+
+  <!-- ===================== right card ===================== -->
+  <aside class="card right glass" aria-label="Docking aid and result">
+    <div class="card-h">Docking aid <span class="sub">distance to fenders · approach speed</span></div>
+    <div id="docking"></div>
+    <div class="card-h">Berthing result</div>
+    <div id="outcome"></div>
+  </aside>
+
+  <!-- ===================== instruments drawer ===================== -->
+  <section class="drawer glass" id="drawer" aria-label="Instruments" hidden>
+    <div class="drawer-grid">
+      <div class="conning" id="conning"></div>
+      <div class="histories">
+        <div class="card-h">Time history</div>
+        <canvas id="chart-dist" class="chart" aria-label="Distance to berth versus time"></canvas>
+        <canvas id="chart-speed" class="chart" aria-label="Speed versus time"></canvas>
+        <div class="legend"><i class="line ppo"></i>PPO <i class="line pid"></i>PID</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== playback dock ===================== -->
+  <footer class="dock glass">
+    <div class="transport">
+      <button id="btn-reset" class="icon" title="Restart (R)" aria-label="Restart">
+        <svg viewBox="0 0 24 24"><path d="M5 5v14" /><path d="M19 5 8 12l11 7z" /></svg></button>
+      <button id="btn-start" class="icon primary" title="Play (Space)" aria-label="Play">
+        <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" /></svg></button>
+      <button id="btn-pause" class="icon" title="Pause (Space)" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg></button>
+    </div>
+    <div class="clock" id="clock">000 s</div>
+    <input type="range" id="scrub" class="scrub" min="0" max="1000" value="0" aria-label="Timeline">
+    <div class="seg small" role="radiogroup" aria-label="Playback speed" data-target="speed-select">
+      <button role="radio" data-value="5" aria-checked="false">5×</button>
+      <button role="radio" data-value="10" aria-checked="true">10×</button>
+      <button role="radio" data-value="20" aria-checked="false">20×</button>
+      <button role="radio" data-value="50" aria-checked="false">50×</button>
+    </div>
+    <select id="speed-select" hidden>
+      <option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option>
+    </select>
+    <div class="seg small view-buttons" role="group" aria-label="Camera">
+      <button data-view="follow" class="active">Follow</button>
+      <button data-view="berth">Berth</button>
+      <button data-view="overview">Overview</button>
+    </div>
+    <button class="toggle" id="drawer-toggle" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" /><path d="M12 13l4-3" /><path d="M9 3h6" /></svg>Instruments</button>
+  </footer>
+
+  <p class="disclaimer">Replay of recorded simulator output · hypothetical vessel · not a navigation system</p>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

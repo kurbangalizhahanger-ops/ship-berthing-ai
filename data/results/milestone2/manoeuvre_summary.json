@@ -1,0 +1,76 @@
+{
+  "approach_speed_ms": 7.496902862027113,
+  "L_over_V_s": 13.338841631057315,
+  "trials": [
+    {
+      "name": "Advance (35 deg)",
+      "value": 4.218234494836658,
+      "unit": "L",
+      "imo_limit": 4.5,
+      "within": true
+    },
+    {
+      "name": "Tactical diameter (35 deg)",
+      "value": 4.502104625753783,
+      "unit": "L",
+      "imo_limit": 5.0,
+      "within": true
+    },
+    {
+      "name": "Initial turning distance (10 deg)",
+      "value": 2.210056153758743,
+      "unit": "L",
+      "imo_limit": 2.5,
+      "within": true
+    },
+    {
+      "name": "10/10 zig-zag 1st overshoot",
+      "value": 6.449144854791495,
+      "unit": "deg",
+      "imo_limit": 11.669420815528657,
+      "within": true
+    },
+    {
+      "name": "10/10 zig-zag 2nd overshoot",
+      "value": 8.982496263928088,
+      "unit": "deg",
+      "imo_limit": 27.504131223292987,
+      "within": true
+    },
+    {
+      "name": "20/20 zig-zag 1st overshoot",
+      "value": 14.664966148974152,
+      "unit": "deg",
+      "imo_limit": 25.0,
+      "within": true
+    },
+    {
+      "name": "Crash-stop track reach",
+      "value": 17.92830241627812,
+      "unit": "L",
+      "imo_limit": 15.0,
+      "within": false
+    }
+  ],
+  "low_speed_stop_distance_m": 214.3068876036101,
+  "low_speed_stop_time_s": 209.3999999999924,
+  "steady_turning_diameter_m": 253.10967075951592,
+  "steady_turn_speed_ms": 1.6913620262156601,
+  "crash_stop_time_s": 558.1000000000583,
+  "imo_within_count": 6,
+  "imo_total_count": 7,
+  "low_speed_checks": {
+    "lateral_force_N": 63000.0,
+    "terminal_sway_sim_ms": 0.4897815758584321,
+    "terminal_sway_analytic_ms": 0.5060608273474739,
+    "time_to_translate_20m_s": 100.79999999999855,
+    "max_abs_heading_change_deg": 0.42980624064803924,
+    "rudder_no_flow_max_yaw_rate_degs": 0.0
+  },
+  "munk_double_count_zigzag10_first_overshoot_deg": {
+    "mmg": 6.449144854791495,
+    "full_ideal_fluid": 103.67915541172306
+  },
+  "integrator_error_m_RK4_dt=0.5": 9.065373102987204e-07,
+  "integrator_error_m_Euler_dt=0.5": 2.708530237104822
+}

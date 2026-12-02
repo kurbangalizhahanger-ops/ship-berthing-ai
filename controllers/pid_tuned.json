@@ -1,0 +1,60 @@
+{
+  "config": {
+    "omega_speed": 0.05,
+    "omega_heading": 0.06,
+    "omega_lateral": 0.06,
+    "zeta": 0.9,
+    "approach_angle_deg": 5.0,
+    "lookahead": 120.0,
+    "standoff": 20.0,
+    "final_zone": 40.0,
+    "a_brake": 0.005,
+    "k_pos": 0.04,
+    "u_max": 2.5,
+    "v_lat0": 0.03,
+    "k_gap": 0.02,
+    "v_lat_max": 0.2,
+    "crab_filter_tau": 30.0,
+    "crab_max_deg": 20.0
+  },
+  "tuning_score": {
+    "omega_heading": 0.06,
+    "omega_lateral": 0.06,
+    "approach_angle_deg": 5.0,
+    "v_lat0": 0.03,
+    "k_gap": 0.02,
+    "success_rate": 0.95,
+    "collision_rate": 0.05,
+    "mean_impact_success": 0.02350171440524613,
+    "mean_time_success": 538.6447368421053
+  },
+  "grid": {
+    "omega_heading": [
+      0.04,
+      0.06,
+      0.08
+    ],
+    "omega_lateral": [
+      0.04,
+      0.06
+    ],
+    "approach_angle_deg": [
+      3.0,
+      5.0,
+      7.0
+    ],
+    "v_lat0": [
+      0.03,
+      0.05
+    ],
+    "k_gap": [
+      0.01,
+      0.02
+    ]
+  },
+  "episodes_per_config": 40,
+  "seeds": [
+    600000,
+    600039
+  ]
+}

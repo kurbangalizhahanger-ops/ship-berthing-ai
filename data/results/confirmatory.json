@@ -1,0 +1,831 @@
+{
+  "description": "confirmatory re-test on fresh seeds never used for any design decision",
+  "seeds": [
+    30000,
+    30049
+  ],
+  "episodes_per_scenario": 50,
+  "models": {
+    "PPO": "models/ppo_berthing/selected_model.zip",
+    "PPO*": "models/ppo_precision/final_model.zip"
+  },
+  "PPO_vs_PID": {
+    "per_scenario": [
+      {
+        "scenario": "S1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.07600603313326636,
+        "resultant_impact_speed_wilcoxon_p": 5.329070518200751e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.06630833857256219,
+        "lateral_impact_speed_wilcoxon_p": 5.329070518200751e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S2",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.08508787236980365,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.07304481270466359,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0261582181260557,
+        "resultant_impact_speed_wilcoxon_p": 2.994404724177002e-11,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.01640046392435865,
+        "lateral_impact_speed_wilcoxon_p": 8.22989321136447e-09,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0639581355514665,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0525131076786896,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S5",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.06304312982138555,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.030285016337663596,
+        "lateral_impact_speed_wilcoxon_p": 8.881784197001252e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S6",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 2,
+        "mcnemar_p": 0.5,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.039386411333998395,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0369476278369002,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-14,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S7",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 2,
+        "mcnemar_p": 0.5,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.06756582630710264,
+        "resultant_impact_speed_wilcoxon_p": 5.329070518200751e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.05516458631598005,
+        "lateral_impact_speed_wilcoxon_p": 1.8094681308866711e-10,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S8",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 41,
+        "mcnemar_p": 9.094947017729282e-13,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.14433936845992923,
+        "resultant_impact_speed_wilcoxon_p": 2.36936675790389e-06,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.051650042289047945,
+        "lateral_impact_speed_wilcoxon_p": 2.1246773229677274e-09,
+        "mcnemar_p_holm": 1.6370904631912708e-11
+      },
+      {
+        "scenario": "D1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 12,
+        "mcnemar_p": 0.00048828125,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.15049152808987265,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.03015313131260695,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 0.00732421875
+      },
+      {
+        "scenario": "D2",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0818682614962017,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0355434614061592,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "D3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.10120113191749319,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.05526860063881765,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 19,
+        "mcnemar_p": 3.814697265625e-06,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.10169010622945296,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.06818464786404646,
+        "lateral_impact_speed_wilcoxon_p": 2.4868995751603507e-14,
+        "mcnemar_p_holm": 6.103515625e-05
+      },
+      {
+        "scenario": "U2",
+        "pairs": 50,
+        "ppo_only_success": 1,
+        "pid_only_success": 27,
+        "mcnemar_p": 2.1606683731079102e-07,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0752921626446138,
+        "resultant_impact_speed_wilcoxon_p": 0.0011051033525024678,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.008302177331186794,
+        "lateral_impact_speed_wilcoxon_p": 0.5984627102635613,
+        "mcnemar_p_holm": 3.6731362342834473e-06
+      },
+      {
+        "scenario": "U3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.49070680721915705,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.1746615585827573,
+        "lateral_impact_speed_wilcoxon_p": 1.0206946399193839e-10,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0228246985601175,
+        "resultant_impact_speed_wilcoxon_p": 2.994404724177002e-11,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.018346077972756898,
+        "lateral_impact_speed_wilcoxon_p": 2.3344064459251967e-09,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "R1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 7,
+        "mcnemar_p": 0.015625,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.6762399034259651,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.1097158799661854,
+        "lateral_impact_speed_wilcoxon_p": 0.011200519477185367,
+        "mcnemar_p_holm": 0.21875
+      },
+      {
+        "scenario": "R2",
+        "pairs": 50,
+        "ppo_only_success": 17,
+        "pid_only_success": 5,
+        "mcnemar_p": 0.01690053939819336,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -1.2432696185756742,
+        "resultant_impact_speed_wilcoxon_p": 1.5471859846627467e-06,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.11887225383129371,
+        "lateral_impact_speed_wilcoxon_p": 4.011462634423424e-05,
+        "mcnemar_p_holm": 0.21970701217651367
+      },
+      {
+        "scenario": "R3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 46,
+        "mcnemar_p": 2.842170943040401e-14,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0910135792936815,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.06276577576212179,
+        "lateral_impact_speed_wilcoxon_p": 8.881784197001252e-15,
+        "mcnemar_p_holm": 5.400124791776761e-13
+      },
+      {
+        "scenario": "R4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 2,
+        "mcnemar_p": 0.5,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.05289595480556855,
+        "resultant_impact_speed_wilcoxon_p": 7.237197507947712e-10,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.03342837448179195,
+        "lateral_impact_speed_wilcoxon_p": 4.2364032282193875e-08,
+        "mcnemar_p_holm": 1.0
+      }
+    ],
+    "groups": {
+      "in_distribution": {
+        "PPO": {
+          "episodes": 550,
+          "success_rate": 0.8818181818181818,
+          "success_ci": [
+            0.8521541334415468,
+            0.906185628353025
+          ],
+          "collision_rate": 0.11818181818181818,
+          "median_impact_speed": 0.1044819341080596,
+          "mean_position_error_success": 4.445123183950872
+        },
+        "PID": {
+          "episodes": 550,
+          "success_rate": 0.9854545454545455,
+          "success_ci": [
+            0.971563270094907,
+            0.9926115699010484
+          ],
+          "collision_rate": 0.014545454545454545,
+          "median_impact_speed": 0.024675120308768048,
+          "mean_position_error_success": 0.43213034192858324
+        },
+        "paired": {
+          "pairs": 550,
+          "seeds": 50,
+          "ppo_only_success": 0,
+          "pid_only_success": 57,
+          "seed_permutation_p": 4.999750012499375e-05,
+          "success_diff": {
+            "point": -0.10363636363636364,
+            "ci_low": -0.12181818181818183,
+            "ci_high": -0.089090909090909
+          },
+          "PPO_impact": {
+            "point": 0.14604882522898896,
+            "ci_low": 0.12036712475706443,
+            "ci_high": 0.17749175002778592
+          },
+          "PID_impact": {
+            "point": 0.046785382261001415,
+            "ci_low": 0.031563789337669027,
+            "ci_high": 0.06590649082489573
+          },
+          "median_impact_diff": {
+            "point": 0.07980681379929155,
+            "ci_low": 0.07742616769955302,
+            "ci_high": 0.08137154712706587
+          },
+          "seed_permutation_p_holm": 0.00014999250037498125
+        }
+      },
+      "unseen": {
+        "PPO": {
+          "episodes": 200,
+          "success_rate": 0.465,
+          "success_ci": [
+            0.3971856410502652,
+            0.5341335318165621
+          ],
+          "collision_rate": 0.535,
+          "median_impact_speed": 0.14254931744379673,
+          "mean_position_error_success": 5.460778401270268
+        },
+        "PID": {
+          "episodes": 200,
+          "success_rate": 0.69,
+          "success_ci": [
+            0.6228282237882907,
+            0.7500105520775033
+          ],
+          "collision_rate": 0.31,
+          "median_impact_speed": 0.05029097344257415,
+          "mean_position_error_success": 0.6860079191348072
+        },
+        "paired": {
+          "pairs": 200,
+          "seeds": 50,
+          "ppo_only_success": 1,
+          "pid_only_success": 46,
+          "seed_permutation_p": 4.999750012499375e-05,
+          "success_diff": {
+            "point": -0.22499999999999992,
+            "ci_low": -0.26999999999999996,
+            "ci_high": -0.18000000000000005
+          },
+          "PPO_impact": {
+            "point": 0.7040543563151382,
+            "ci_low": 0.6473980116190052,
+            "ci_high": 0.7644961519765966
+          },
+          "PID_impact": {
+            "point": 0.53727586955767,
+            "ci_low": 0.48429405544422044,
+            "ci_high": 0.5959795199864073
+          },
+          "median_impact_diff": {
+            "point": 0.09225834400122258,
+            "ci_low": 0.08310017247179186,
+            "ci_high": 0.1077155408554867
+          },
+          "seed_permutation_p_holm": 0.00014999250037498125
+        }
+      },
+      "robustness": {
+        "PPO": {
+          "episodes": 200,
+          "success_rate": 0.37,
+          "success_ci": [
+            0.3061260836225166,
+            0.4387737013114137
+          ],
+          "collision_rate": 0.63,
+          "median_impact_speed": 0.1577410604873387,
+          "mean_position_error_success": 3.2484105437158615
+        },
+        "PID": {
+          "episodes": 200,
+          "success_rate": 0.585,
+          "success_ci": [
+            0.5157391484647246,
+            0.6510571460015516
+          ],
+          "collision_rate": 0.415,
+          "median_impact_speed": 0.060825117367530754,
+          "mean_position_error_success": 0.662186400135146
+        },
+        "paired": {
+          "pairs": 200,
+          "seeds": 50,
+          "ppo_only_success": 17,
+          "pid_only_success": 60,
+          "seed_permutation_p": 4.999750012499375e-05,
+          "success_diff": {
+            "point": -0.21499999999999997,
+            "ci_low": -0.26000000000000006,
+            "ci_high": -0.16999999999999998
+          },
+          "PPO_impact": {
+            "point": 0.7693952163770912,
+            "ci_low": 0.7022306156224928,
+            "ci_high": 0.8437672354834634
+          },
+          "PID_impact": {
+            "point": 0.7269785819936405,
+            "ci_low": 0.6557641987328079,
+            "ci_high": 0.7946089460180012
+          },
+          "median_impact_diff": {
+            "point": 0.09691594311980796,
+            "ci_low": 0.0750808042974213,
+            "ci_high": 0.13093593228209888
+          },
+          "seed_permutation_p_holm": 0.00014999250037498125
+        }
+      }
+    }
+  },
+  "PPOstar_vs_PID": {
+    "per_scenario": [
+      {
+        "scenario": "S1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.01708681842239685,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0091080320855351,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S2",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.01724378992071685,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.010242651365779298,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.03170753121429625,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.01705429043403265,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.05110516483595245,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.028926892531604097,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S5",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.005693703131535799,
+        "resultant_impact_speed_wilcoxon_p": 8.855280952957401e-10,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.003950053034985048,
+        "lateral_impact_speed_wilcoxon_p": 9.07522945681194e-11,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S6",
+        "pairs": 50,
+        "ppo_only_success": 1,
+        "pid_only_success": 1,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 49,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.0027483335107994986,
+        "resultant_impact_speed_wilcoxon_p": 0.0949107513019598,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.0158282116416936,
+        "lateral_impact_speed_wilcoxon_p": 3.552713678800501e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S7",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.007047134693619351,
+        "resultant_impact_speed_wilcoxon_p": 2.630606843467831e-11,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.004210774342167949,
+        "lateral_impact_speed_wilcoxon_p": 3.8819791825517314e-10,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "S8",
+        "pairs": 50,
+        "ppo_only_success": 7,
+        "pid_only_success": 1,
+        "mcnemar_p": 0.0703125,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.03828655246468245,
+        "resultant_impact_speed_wilcoxon_p": 0.0024399375469918994,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.029702753307779602,
+        "lateral_impact_speed_wilcoxon_p": 6.358623311442102e-06,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "D1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.031176024884308103,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.016959214934705348,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "D2",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0451119549215034,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.028634896934970247,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "D3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.03862975068320665,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0311504987872378,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U1",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 2,
+        "mcnemar_p": 0.5,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.060074576838132505,
+        "resultant_impact_speed_wilcoxon_p": 3.552713678800501e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0196809450511116,
+        "lateral_impact_speed_wilcoxon_p": 1.3667570399888973e-06,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U2",
+        "pairs": 50,
+        "ppo_only_success": 8,
+        "pid_only_success": 12,
+        "mcnemar_p": 0.5034446716308594,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0611221778901149,
+        "resultant_impact_speed_wilcoxon_p": 0.174987615360088,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.009260630642779152,
+        "lateral_impact_speed_wilcoxon_p": 0.064886242135481,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.2099950610212904,
+        "resultant_impact_speed_wilcoxon_p": 2.434094703573919e-08,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.2253466077207046,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "U4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.0310458261617291,
+        "resultant_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0163251006282545,
+        "lateral_impact_speed_wilcoxon_p": 1.7763568394002505e-15,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "R1",
+        "pairs": 50,
+        "ppo_only_success": 3,
+        "pid_only_success": 0,
+        "mcnemar_p": 0.25,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": 0.2467195895147719,
+        "resultant_impact_speed_wilcoxon_p": 3.486415511844143e-07,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.14554667781054242,
+        "lateral_impact_speed_wilcoxon_p": 1.9326371614170057e-09,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "R2",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 10,
+        "mcnemar_p": 0.001953125,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -1.3456970897910132,
+        "resultant_impact_speed_wilcoxon_p": 4.3148595807451784e-10,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.24438253866673332,
+        "lateral_impact_speed_wilcoxon_p": 7.638334409421077e-14,
+        "mcnemar_p_holm": 0.037109375
+      },
+      {
+        "scenario": "R3",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 1,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.005623558022138301,
+        "resultant_impact_speed_wilcoxon_p": 0.0024399375469918994,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": 0.0007994018762784005,
+        "lateral_impact_speed_wilcoxon_p": 0.10316599771973678,
+        "mcnemar_p_holm": 1.0
+      },
+      {
+        "scenario": "R4",
+        "pairs": 50,
+        "ppo_only_success": 0,
+        "pid_only_success": 0,
+        "mcnemar_p": 1.0,
+        "pairs_both_contact": 50,
+        "resultant_impact_speed_median_diff_ppo_minus_pid": -0.018585802947586598,
+        "resultant_impact_speed_wilcoxon_p": 7.723469384046666e-07,
+        "lateral_impact_speed_median_diff_ppo_minus_pid": -0.010048478012202502,
+        "lateral_impact_speed_wilcoxon_p": 0.0005510827602233093,
+        "mcnemar_p_holm": 1.0
+      }
+    ],
+    "groups": {
+      "in_distribution": {
+        "PPO": {
+          "episodes": 550,
+          "success_rate": 0.9963636363636363,
+          "success_ci": [
+            0.9868394794719576,
+            0.9990022108609854
+          ],
+          "collision_rate": 0.0018181818181818182,
+          "median_impact_speed": 0.0505862637515531,
+          "mean_position_error_success": 2.234893695244539
+        },
+        "PID": {
+          "episodes": 550,
+          "success_rate": 0.9854545454545455,
+          "success_ci": [
+            0.971563270094907,
+            0.9926115699010484
+          ],
+          "collision_rate": 0.014545454545454545,
+          "median_impact_speed": 0.024675120308768048,
+          "mean_position_error_success": 0.43213034192858324
+        },
+        "paired": {
+          "pairs": 550,
+          "seeds": 50,
+          "ppo_only_success": 8,
+          "pid_only_success": 2,
+          "seed_permutation_p": 0.15034248287585622,
+          "success_diff": {
+            "point": 0.010909090909090868,
+            "ci_low": 0.0,
+            "ci_high": 0.021818181818181848
+          },
+          "PPO_impact": {
+            "point": 0.04908653790659918,
+            "ci_low": 0.048326382743607885,
+            "ci_high": 0.05001401587709838
+          },
+          "PID_impact": {
+            "point": 0.046785382261001415,
+            "ci_low": 0.031563789337669027,
+            "ci_high": 0.06590649082489573
+          },
+          "median_impact_diff": {
+            "point": 0.02591114344278505,
+            "ci_low": 0.023962014721862136,
+            "ci_high": 0.028109311187437095
+          },
+          "seed_permutation_p_holm": 0.30068496575171244
+        }
+      },
+      "unseen": {
+        "PPO": {
+          "episodes": 200,
+          "success_rate": 0.66,
+          "success_ci": [
+            0.5918849547167886,
+            0.7220845407491434
+          ],
+          "collision_rate": 0.34,
+          "median_impact_speed": 0.11364826164450995,
+          "mean_position_error_success": 3.650876236883157
+        },
+        "PID": {
+          "episodes": 200,
+          "success_rate": 0.69,
+          "success_ci": [
+            0.6228282237882907,
+            0.7500105520775033
+          ],
+          "collision_rate": 0.31,
+          "median_impact_speed": 0.05029097344257415,
+          "mean_position_error_success": 0.6860079191348072
+        },
+        "paired": {
+          "pairs": 200,
+          "seeds": 50,
+          "ppo_only_success": 8,
+          "pid_only_success": 14,
+          "seed_permutation_p": 0.28838558072096393,
+          "success_diff": {
+            "point": -0.029999999999999916,
+            "ci_low": -0.07499999999999996,
+            "ci_high": 0.015000000000000013
+          },
+          "PPO_impact": {
+            "point": 0.45971464457760247,
+            "ci_low": 0.41863968445356925,
+            "ci_high": 0.510086446872432
+          },
+          "PID_impact": {
+            "point": 0.53727586955767,
+            "ci_low": 0.48429405544422044,
+            "ci_high": 0.5959795199864073
+          },
+          "median_impact_diff": {
+            "point": 0.0633572882019358,
+            "ci_low": 0.05455339740442321,
+            "ci_high": 0.07487918905848512
+          },
+          "seed_permutation_p_holm": 0.30068496575171244
+        }
+      },
+      "robustness": {
+        "PPO": {
+          "episodes": 200,
+          "success_rate": 0.545,
+          "success_ci": [
+            0.4757861131825747,
+            0.6125178074172186
+          ],
+          "collision_rate": 0.455,
+          "median_impact_speed": 0.053165503426149355,
+          "mean_position_error_success": 1.9815147916480031
+        },
+        "PID": {
+          "episodes": 200,
+          "success_rate": 0.585,
+          "success_ci": [
+            0.5157391484647246,
+            0.6510571460015516
+          ],
+          "collision_rate": 0.415,
+          "median_impact_speed": 0.060825117367530754,
+          "mean_position_error_success": 0.662186400135146
+        },
+        "paired": {
+          "pairs": 200,
+          "seeds": 50,
+          "ppo_only_success": 3,
+          "pid_only_success": 11,
+          "seed_permutation_p": 0.03784810759462027,
+          "success_diff": {
+            "point": -0.039999999999999925,
+            "ci_low": -0.06999999999999995,
+            "ci_high": -0.010000000000000009
+          },
+          "PPO_impact": {
+            "point": 0.5007491854306712,
+            "ci_low": 0.434618074122834,
+            "ci_high": 0.5679865923871463
+          },
+          "PID_impact": {
+            "point": 0.7269785819936405,
+            "ci_low": 0.6557641987328079,
+            "ci_high": 0.7946089460180012
+          },
+          "median_impact_diff": {
+            "point": -0.007659613941381399,
+            "ci_low": -0.025176980773607787,
+            "ci_high": 0.005339627082787986
+          },
+          "seed_permutation_p_holm": 0.11354432278386081
+        }
+      }
+    }
+  },
+  "extra": {}
+}

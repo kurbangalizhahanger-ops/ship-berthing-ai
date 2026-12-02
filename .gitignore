@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.deps/
+.pytest_cache/
+.ipynb_checkpoints/
+# Training by-products (large). Kept in git per run: best_model.zip, final_model.zip,
+# training_config.json, validation.csv; plus models/ppo_berthing/selected_model.zip
+# and model_selection.json (the model used in the report).
+models/*/checkpoints/
+models/*/monitor/
